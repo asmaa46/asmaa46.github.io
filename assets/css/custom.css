@@ -686,3 +686,36 @@ a:active { color: #7c2d12; }
   font-weight: 700;
   border-radius: 8px;
 }
+
+/* =========================================================
+   LW12 - Interactive skill module
+   ========================================================= */
+.xp-bar-fill { transition: width 0.5s ease; }
+
+.status-select {
+  width: 100%;
+  margin-top: 12px;
+  padding: 8px 10px;
+  font-family: var(--default-font);
+  font-size: 0.9rem;
+  color: #1f2937;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.status-select:focus {
+  outline: none;
+  border-color: #166534;
+  box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.2);
+}
+
+.empty-note {
+  margin: 0;
+  padding: 14px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #475569;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+}

@@ -1,5 +1,13 @@
 document.addEventListener('DOMContentLoaded', function () {
 
+    /* Safety net: never leave the preloader spinning */
+function removePreloader() {
+  const preloader = document.getElementById('preloader');
+  if (preloader) preloader.remove();
+}
+window.addEventListener('load', removePreloader);
+setTimeout(removePreloader, 4000);
+
   const form = document.getElementById('contactForm');
   if (!form) return;
 
@@ -191,5 +199,244 @@ document.addEventListener('DOMContentLoaded', function () {
     updateSubmitState();
   });
 
-  updateSubmitState();                                // button starts disabled
+  updateSubmitState();                              
+});
+
+/* =========================================================
+   LW12 - Interactive skill progress module
+   ========================================================= */
+document.addEventListener('DOMContentLoaded', function () {
+
+  const board = document.getElementById('skillBoard');
+  if (!board) return;
+
+  /* ---------- Data ---------- */
+  const STATUSES = ['Planned', 'In Progress', 'Completed'];
+  const STORAGE_KEY = 'cvSkillBoardData';
+
+  // Level and rank table (same as in LW10)
+  const LEVELS = [
+    { level: 1, min: 0,   rank: 'Beginner' },
+    { level: 2, min: 50,  rank: 'Trainee' },
+    { level: 3, min: 150, rank: 'Specialist' },
+    { level: 4, min: 300, rank: 'Professional' }
+  ];
+
+  const LIST_IDS = {
+    'Planned': 'list-planned',
+    'In Progress': 'list-progress',
+    'Completed': 'list-completed'
+  };
+  const COUNT_IDS = {
+    'Planned': 'count-planned',
+    'In Progress': 'count-progress',
+    'Completed': 'count-completed'
+  };
+  const BADGE_CLASSES = {
+    'Planned': 'status-planned',
+    'In Progress': 'status-progress',
+    'Completed': 'status-completed'
+  };
+
+  // Initial skill states (array of objects, 8 skills, 400 XP in total)
+  function getDefaultSkills() {
+    return [
+      { id: 1, name: 'Digital Signal Processing', status: 'Planned',     xp: 40 },
+      { id: 2, name: 'JavaScript',                status: 'Planned',     xp: 30 },
+      { id: 3, name: 'PCB Design in KiCad',       status: 'In Progress', xp: 70 },
+      { id: 4, name: 'Embedded Systems',          status: 'In Progress', xp: 80 },
+      { id: 5, name: 'C++ Programming',           status: 'Completed',   xp: 60 },
+      { id: 6, name: 'Python',                    status: 'Completed',   xp: 50 },
+      { id: 7, name: 'MATLAB',                    status: 'Completed',   xp: 40 },
+      { id: 8, name: 'HTML and CSS',              status: 'Completed',   xp: 30 }
+    ];
+  }
+
+  /* ---------- Local Storage (COMPLEMENTARY) ---------- */
+  function saveSkills() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(skills));
+    } catch (error) {
+      console.warn('Could not save skills to Local Storage.', error);
+    }
+  }
+
+  function loadSkills() {
+    const defaults = getDefaultSkills();
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        const isValid =
+          Array.isArray(parsed) &&
+          parsed.length === defaults.length &&
+          parsed.every(function (item) {
+            return item &&
+              typeof item.name === 'string' &&
+              typeof item.xp === 'number' &&
+              STATUSES.includes(item.status);
+          });
+        if (isValid) return parsed;
+      }
+    } catch (error) {
+      console.warn('Could not read skills from Local Storage.', error);
+    }
+    return defaults;                                  // no saved data: use initial states
+  }
+
+  let skills = loadSkills();
+
+  /* ---------- Calculations ---------- */
+  // Only Completed skills add XP
+  function getTotalXp() {
+    return skills.reduce(function (sum, skill) {
+      return skill.status === 'Completed' ? sum + skill.xp : sum;
+    }, 0);
+  }
+
+  // Current level, rank and progress (0-100) inside the current level
+  function getLevelInfo(xp) {
+    let current = LEVELS[0];
+    LEVELS.forEach(function (item) {
+      if (xp >= item.min) current = item;
+    });
+
+    const next = LEVELS[current.level] || null;       // next level (undefined after level 4)
+    let progress = 100;                               // level 4: maximum progress
+    if (next) {
+      progress = ((xp - current.min) / (next.min - current.min)) * 100;
+    }
+    return { level: current.level, rank: current.rank, next: next, progress: progress };
+  }
+
+  /* ---------- Rendering ---------- */
+  function createSkillCard(skill) {
+    const card = document.createElement('article');
+    card.className = 'skill-card';
+    card.dataset.id = skill.id;
+
+    const title = document.createElement('h4');
+    title.textContent = skill.name;
+
+    const meta = document.createElement('div');
+    meta.className = 'skill-meta';
+
+    const badge = document.createElement('span');
+    badge.className = 'skill-status ' + BADGE_CLASSES[skill.status];
+    badge.textContent = skill.status;
+
+    const xp = document.createElement('span');
+    xp.className = 'skill-xp';
+    xp.textContent = '+' + skill.xp + ' XP';
+
+    meta.appendChild(badge);
+    meta.appendChild(xp);
+
+    const select = document.createElement('select');
+    select.className = 'status-select';
+    select.setAttribute('aria-label', 'Change status of ' + skill.name);
+    STATUSES.forEach(function (status) {
+      const option = document.createElement('option');
+      option.value = status;
+      option.textContent = status;
+      if (status === skill.status) option.selected = true;
+      select.appendChild(option);
+    });
+
+    card.appendChild(title);
+    card.appendChild(meta);
+    card.appendChild(select);
+    return card;
+  }
+
+  // Creates all cards from the array and puts them into their categories
+  function renderSkillCards() {
+    STATUSES.forEach(function (status) {
+      const list = document.getElementById(LIST_IDS[status]);
+      const count = document.getElementById(COUNT_IDS[status]);
+      const skillsInStatus = skills.filter(function (skill) {
+        return skill.status === status;
+      });
+
+      list.textContent = '';
+      skillsInStatus.forEach(function (skill) {
+        list.appendChild(createSkillCard(skill));
+      });
+
+      if (skillsInStatus.length === 0) {
+        const note = document.createElement('p');
+        note.className = 'empty-note';
+        note.textContent = 'No skills here yet.';
+        list.appendChild(note);
+      }
+      count.textContent = skillsInStatus.length;
+    });
+  }
+
+  // Total XP, level, rank and progress bar
+  function updateProgressInfo() {
+    const xp = getTotalXp();
+    const info = getLevelInfo(xp);
+    const percent = Math.round(info.progress);
+
+    document.getElementById('xpTotal').textContent = xp;
+    document.getElementById('xpLevel').textContent = info.level;
+    document.getElementById('xpRank').textContent = info.rank;
+
+    document.getElementById('xpBarFill').style.width = percent + '%';
+    document.getElementById('xpBar').setAttribute('aria-valuenow', percent);
+
+    const text = document.getElementById('xpBarText');
+    if (info.next) {
+      text.textContent = xp + ' XP - ' + (info.next.min - xp) +
+        ' XP to Level ' + info.next.level + ' (' + info.next.rank + ')';
+    } else {
+      text.textContent = xp + ' XP - maximum level reached';
+    }
+  }
+
+  // Total skills, completed skills and percentage
+  function updateStatistics() {
+    const total = skills.length;
+    const completed = skills.filter(function (skill) {
+      return skill.status === 'Completed';
+    }).length;
+    const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+    document.getElementById('statTotal').textContent = total;
+    document.getElementById('statCompleted').textContent = completed;
+    document.getElementById('statPercent').textContent = percent + '%';
+  }
+
+  // Refresh everything in the module
+  function updateAll() {
+    renderSkillCards();
+    updateProgressInfo();
+    updateStatistics();
+  }
+
+  /* ---------- Status change ---------- */
+  function changeSkillStatus(id, newStatus) {
+    const skill = skills.find(function (item) { return item.id === id; });
+    if (!skill || !STATUSES.includes(newStatus)) return;
+
+    skill.status = newStatus;
+    saveSkills();                                     // save automatically
+    updateAll();                                      // card moves, XP/level/rank/bar/stats update
+
+    // keep keyboard focus on the moved card
+    const moved = board.querySelector('.skill-card[data-id="' + id + '"] .status-select');
+    if (moved) moved.focus();
+  }
+
+  // One listener for all dropdowns (event delegation)
+  board.addEventListener('change', function (event) {
+    const select = event.target.closest('.status-select');
+    if (!select) return;
+    const card = select.closest('.skill-card');
+    changeSkillStatus(Number(card.dataset.id), select.value);
+  });
+
+  /* ---------- Start ---------- */
+  updateAll();
 });
