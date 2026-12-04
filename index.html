@@ -560,37 +560,93 @@
 
           </div>
 
-          <div class="col-lg-8">
-            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-              <div class="row gy-4">
+        <div class="col-lg-8">
 
-                <div class="col-md-6">
-                  <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
-                </div>
+  <form id="contactForm" class="contact-form" novalidate data-aos="fade-up" data-aos-delay="200">
+    <div class="row gy-3">
 
-                <div class="col-md-6 ">
-                  <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
-                </div>
+      <div class="col-md-6">
+        <div class="form-field">
+          <label for="firstName">First name</label>
+          <input type="text" id="firstName" name="firstName" class="form-input" placeholder="John" autocomplete="given-name" required>
+          <small class="error-msg" id="firstName-error"></small>
+        </div>
+      </div>
 
-                <div class="col-md-12">
-                  <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
-                </div>
+      <div class="col-md-6">
+        <div class="form-field">
+          <label for="lastName">Last name</label>
+          <input type="text" id="lastName" name="lastName" class="form-input" placeholder="Smith" autocomplete="family-name" required>
+          <small class="error-msg" id="lastName-error"></small>
+        </div>
+      </div>
 
-                <div class="col-md-12">
-                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
-                </div>
+      <div class="col-md-6">
+        <div class="form-field">
+          <label for="email">Email address</label>
+          <input type="text" id="email" name="email" class="form-input" placeholder="john.smith@mail.com" autocomplete="email" required>
+          <small class="error-msg" id="email-error"></small>
+        </div>
+      </div>
 
-                <div class="col-md-12 text-center">
-                  <div class="loading">Loading</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
+      <div class="col-md-6">
+        <div class="form-field">
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone" class="form-input" placeholder="+370 6xx xxxxx" maxlength="20" autocomplete="tel" required>
+          <small class="error-msg" id="phone-error"></small>
+        </div>
+      </div>
 
-                  <button type="submit">Send Message</button>
-                </div>
+      <div class="col-12">
+        <div class="form-field">
+          <label for="address">Address</label>
+          <input type="text" id="address" name="address" class="form-input" placeholder="Street, city, country" autocomplete="street-address" required>
+          <small class="error-msg" id="address-error"></small>
+        </div>
+      </div>
 
-              </div>
-            </form>
-          </div><!-- End Contact Form -->
+      <div class="col-12">
+        <div class="form-field">
+          <label for="rating1">1. How would you rate the design of this website? (1-10)</label>
+          <input type="text" id="rating1" name="rating1" class="form-input rating-input" inputmode="numeric" maxlength="3" placeholder="1-10" required>
+          <small class="error-msg" id="rating1-error"></small>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <div class="form-field">
+          <label for="rating2">2. How clear and useful is the information on this CV? (1-10)</label>
+          <input type="text" id="rating2" name="rating2" class="form-input rating-input" inputmode="numeric" maxlength="3" placeholder="1-10" required>
+          <small class="error-msg" id="rating2-error"></small>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <div class="form-field">
+          <label for="rating3">3. How would you rate your overall impression? (1-10)</label>
+          <input type="text" id="rating3" name="rating3" class="form-input rating-input" inputmode="numeric" maxlength="3" placeholder="1-10" required>
+          <small class="error-msg" id="rating3-error"></small>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="form-btn form-btn-primary" disabled>Submit</button>
+          <button type="button" id="clearBtn" class="form-btn form-btn-secondary">Clear</button>
+        </div>
+      </div>
+
+    </div>
+  </form>
+
+  <!-- Output area (filled by custom.js) -->
+  <div class="result-box" id="resultBox" aria-live="polite" hidden>
+    <h4>Submitted data</h4>
+    <div id="formOutput"></div>
+    <div id="averageOutput" class="result-average"></div>
+  </div>
+
+</div><!-- End Contact Form -->
 
         </div>
 
@@ -645,7 +701,7 @@
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 
   <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
 
 </body>
 
