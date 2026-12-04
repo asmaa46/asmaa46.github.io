@@ -1,6 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-    /* Safety net: never leave the preloader spinning */
 function removePreloader() {
   const preloader = document.getElementById('preloader');
   if (preloader) preloader.remove();
@@ -25,7 +24,6 @@ setTimeout(removePreloader, 4000);
     touched[name] = false;
   });
 
-  /* ---------- Validation rules (COMPLEMENTARY 1) ---------- */
   const lettersOnly = /^\p{L}+$/u;                  
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const phonePattern = /^\+370 6\d{2} \d{5}$/;      
@@ -53,14 +51,13 @@ setTimeout(removePreloader, 4000);
       case 'address':
         if (value === '') return 'Address is required.';
         return '';
-      default: // rating1, rating2, rating3
+      default: 
         if (value === '') return 'This rating is required.';
         if (!ratingPattern.test(value)) return 'Enter a whole number from 1 to 10.';
         return '';
     }
   }
 
-  /* Show or hide the error of one field */
   function showFieldError(name) {
     const input = fields[name];
     const errorBox = document.getElementById(name + '-error');
@@ -81,7 +78,6 @@ setTimeout(removePreloader, 4000);
     }
   }
 
-  /* MANDATORY 6 + COMPLEMENTARY 1e: submit is enabled only if every field is filled and valid */
   function updateSubmitState() {
     const hasProblem = fieldNames.some(function (name) {
       return getError(name) !== '';
@@ -89,7 +85,6 @@ setTimeout(removePreloader, 4000);
     submitBtn.disabled = hasProblem;
   }
 
-  /* ---------- Phone formatting (COMPLEMENTARY 2) ---------- */
   function formatPhone(raw) {
     let digits = raw.replace(/\D/g, '');           
 
@@ -109,7 +104,6 @@ setTimeout(removePreloader, 4000);
     return result;
   }
 
-  /* ---------- Real-time listeners ---------- */
   fieldNames.forEach(function (name) {
     const input = fields[name];
 
@@ -130,7 +124,6 @@ setTimeout(removePreloader, 4000);
     });
   });
 
-  /* ---------- Output (MANDATORY 4d and 5) ---------- */
   function addLine(parent, text, className) {
     const line = document.createElement('div');
     line.className = className || 'result-line';
@@ -155,7 +148,6 @@ setTimeout(removePreloader, 4000);
     averageOutput.textContent = data.firstName + ' ' + data.lastName + ': ' + average.toFixed(2);
   }
 
-  /* ---------- Submit (MANDATORY 4) ---------- */
   form.addEventListener('submit', function (event) {
     event.preventDefault();                           // 4a: no page reload
 
@@ -168,7 +160,6 @@ setTimeout(removePreloader, 4000);
       return;
     }
 
-    // 4b: collect all values in one object
     const formData = {
       firstName: fields.firstName.value.trim(),
       lastName: fields.lastName.value.trim(),
@@ -186,7 +177,6 @@ setTimeout(removePreloader, 4000);
     resultBox.hidden = false;
   });
 
-  /* ---------- Clear button (COMPLEMENTARY 3) ---------- */
   clearBtn.addEventListener('click', function () {
     form.reset();
     fieldNames.forEach(function (name) {
@@ -202,9 +192,8 @@ setTimeout(removePreloader, 4000);
   updateSubmitState();                              
 });
 
-/* =========================================================
    LW12 - Interactive skill progress module
-   ========================================================= */
+
 document.addEventListener('DOMContentLoaded', function () {
 
   const board = document.getElementById('skillBoard');
@@ -238,7 +227,6 @@ document.addEventListener('DOMContentLoaded', function () {
     'Completed': 'status-completed'
   };
 
-  // Initial skill states (array of objects, 8 skills, 400 XP in total)
   function getDefaultSkills() {
     return [
       { id: 1, name: 'Digital Signal Processing', status: 'Planned',     xp: 40 },
@@ -252,7 +240,7 @@ document.addEventListener('DOMContentLoaded', function () {
     ];
   }
 
-  /* ---------- Local Storage (COMPLEMENTARY) ---------- */
+Local Storage 
   function saveSkills() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(skills));
@@ -287,29 +275,27 @@ document.addEventListener('DOMContentLoaded', function () {
   let skills = loadSkills();
 
   /* ---------- Calculations ---------- */
-  // Only Completed skills add XP
+ 
   function getTotalXp() {
     return skills.reduce(function (sum, skill) {
       return skill.status === 'Completed' ? sum + skill.xp : sum;
     }, 0);
   }
 
-  // Current level, rank and progress (0-100) inside the current level
   function getLevelInfo(xp) {
     let current = LEVELS[0];
     LEVELS.forEach(function (item) {
       if (xp >= item.min) current = item;
     });
 
-    const next = LEVELS[current.level] || null;       // next level (undefined after level 4)
-    let progress = 100;                               // level 4: maximum progress
+    const next = LEVELS[current.level] || null;      
+    let progress = 100;                               
     if (next) {
       progress = ((xp - current.min) / (next.min - current.min)) * 100;
     }
     return { level: current.level, rank: current.rank, next: next, progress: progress };
   }
 
-  /* ---------- Rendering ---------- */
   function createSkillCard(skill) {
     const card = document.createElement('article');
     card.className = 'skill-card';
@@ -349,7 +335,6 @@ document.addEventListener('DOMContentLoaded', function () {
     return card;
   }
 
-  // Creates all cards from the array and puts them into their categories
   function renderSkillCards() {
     STATUSES.forEach(function (status) {
       const list = document.getElementById(LIST_IDS[status]);
@@ -373,7 +358,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Total XP, level, rank and progress bar
   function updateProgressInfo() {
     const xp = getTotalXp();
     const info = getLevelInfo(xp);
@@ -395,7 +379,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // Total skills, completed skills and percentage
   function updateStatistics() {
     const total = skills.length;
     const completed = skills.filter(function (skill) {
@@ -408,28 +391,22 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('statPercent').textContent = percent + '%';
   }
 
-  // Refresh everything in the module
   function updateAll() {
     renderSkillCards();
     updateProgressInfo();
     updateStatistics();
   }
 
-  /* ---------- Status change ---------- */
   function changeSkillStatus(id, newStatus) {
     const skill = skills.find(function (item) { return item.id === id; });
     if (!skill || !STATUSES.includes(newStatus)) return;
 
     skill.status = newStatus;
-    saveSkills();                                     // save automatically
-    updateAll();                                      // card moves, XP/level/rank/bar/stats update
-
-    // keep keyboard focus on the moved card
+    saveSkills();                                    
+    updateAll();                                    
     const moved = board.querySelector('.skill-card[data-id="' + id + '"] .status-select');
     if (moved) moved.focus();
   }
-
-  // One listener for all dropdowns (event delegation)
   board.addEventListener('change', function (event) {
     const select = event.target.closest('.status-select');
     if (!select) return;
@@ -437,6 +414,5 @@ document.addEventListener('DOMContentLoaded', function () {
     changeSkillStatus(Number(card.dataset.id), select.value);
   });
 
-  /* ---------- Start ---------- */
   updateAll();
 });
