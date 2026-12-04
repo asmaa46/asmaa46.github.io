@@ -18,10 +18,10 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   /* ---------- Validation rules (COMPLEMENTARY 1) ---------- */
-  const lettersOnly = /^\p{L}+$/u;                    
+  const lettersOnly = /^\p{L}+$/u;                    // letters only (also Lithuanian letters)
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  const phonePattern = /^\+370 6\d{2} \d{5}$/;      
-  const ratingPattern = /^(10|[1-9])$/;               
+  const phonePattern = /^\+370 6\d{2} \d{5}$/;        // +370 6xx xxxxx
+  const ratingPattern = /^(10|[1-9])$/;               // whole number 1-10
 
   function getError(name) {
     const value = fields[name].value.trim();
@@ -83,14 +83,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ---------- Phone formatting (COMPLEMENTARY 2) ---------- */
   function formatPhone(raw) {
-    let digits = raw.replace(/\D/g, '');              
+    let digits = raw.replace(/\D/g, '');              // keep digits only
+
     if (digits.startsWith('370')) {
-      digits = digits.slice(3);                      
+      digits = digits.slice(3);                       // country code is added automatically
     } else if (digits.startsWith('8')) {
-      digits = digits.slice(1);                     
+      digits = digits.slice(1);                       // national prefix 8 6xx xxxxx
     }
 
-    digits = digits.slice(0, 8);                    
+    digits = digits.slice(0, 8);                      // limit length: 8 digits after +370
     if (digits.length === 0) return '';
 
     let result = '+370 ' + digits.slice(0, 3);
@@ -148,7 +149,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ---------- Submit (MANDATORY 4) ---------- */
   form.addEventListener('submit', function (event) {
-    event.preventDefault();                          
+    event.preventDefault();                           // 4a: no page reload
 
     fieldNames.forEach(function (name) {
       touched[name] = true;
@@ -171,9 +172,9 @@ document.addEventListener('DOMContentLoaded', function () {
       rating3: Number(fields.rating3.value)
     };
 
-    console.log(formData);                            
-    displayData(formData);                           
-    displayAverage(formData);                         
+    console.log(formData);                            // 4c: console output
+    displayData(formData);                            // 4d: show on the page
+    displayAverage(formData);                         // 5: average rating
     resultBox.hidden = false;
   });
 
@@ -190,4 +191,5 @@ document.addEventListener('DOMContentLoaded', function () {
     updateSubmitState();
   });
 
-  updateSubmitState();                                
+  updateSubmitState();                                // button starts disabled
+});
