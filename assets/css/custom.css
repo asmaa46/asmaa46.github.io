@@ -301,3 +301,262 @@ a:active { color: #7c2d12; }
 .services-table tbody tr:nth-child(odd)  { background: #ffffff; }
 .services-table tbody tr { transition: background 0.2s; }
 .services-table tbody tr:hover { background: #dcfce7; }
+
+
+/* =========================================================
+   LW10 - Skill progress module
+   ========================================================= */
+.skillboard { padding: 90px 0; }
+
+/* Top area: XP panel + statistics (CSS Grid) */
+.skillboard-top {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+/* XP, level, rank and progress bar */
+.xp-panel {
+  background: linear-gradient(135deg, #166534, #14532d);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(20, 83, 45, 0.35);
+}
+.xp-panel h3 { color: #ffffff; font-size: 1.3rem; margin-bottom: 18px; }
+.xp-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.xp-item {
+  flex: 1 1 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.xp-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #dcfce7;
+}
+.xp-value {
+  font-family: var(--heading-font);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fde68a;
+}
+
+/* XP progress bar - the fill width is the progress value */
+.xp-bar {
+  height: 18px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+.xp-bar-fill {
+  width: 60%;                 /* 180 / 300 XP */
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+}
+.xp-bar-text { margin: 10px 0 0; font-size: 0.95rem; color: #ffffff; }
+
+/* Statistics */
+.stats-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+.stats-panel h3 { font-size: 1.3rem; margin-bottom: 18px; }
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  padding: 18px 8px;
+}
+.stat-number {
+  font-family: var(--heading-font);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #166534;
+}
+.stat-label { font-size: 0.85rem; color: #374151; margin-top: 6px; }
+
+/* Skill board: 3 columns (CSS Grid) */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.board-column {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+.board-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1rem;
+  color: #0f172a;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 3px solid #166534;
+}
+.board-count {
+  background: #166534;
+  color: #ffffff;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  padding: 2px 12px;
+}
+
+/* Skill cards */
+.skill-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #166534;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.skill-card:last-child { margin-bottom: 0; }
+.skill-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.15);
+}
+.col-planned .skill-card { border-left-color: #64748b; }
+.col-progress .skill-card { border-left-color: #d97706; }
+.skill-card h4 { font-size: 1.05rem; margin: 0 0 10px; color: #0f172a; }
+.skill-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.skill-status {
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 3px 12px;
+}
+.status-planned   { background: #e2e8f0; color: #334155; }
+.status-progress  { background: #fef3c7; color: #92400e; }
+.status-completed { background: #dcfce7; color: #14532d; }
+.skill-xp {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  color: #166534;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .skillboard-top { grid-template-columns: 1fr; }
+  .board { grid-template-columns: 1fr; }
+}
+@media (max-width: 575px) {
+  .stats-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   LW10 - Complementary task
+   ========================================================= */
+
+/* 1. Services: animated green-to-gold gradient */
+#services.services {
+  background: linear-gradient(120deg, #86efac, #bbf7d0, #fde68a, #fbbf24, #86efac);
+  background-size: 300% 300%;
+  animation: lw10Gradient 12s ease infinite;
+}
+@keyframes lw10Gradient {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 2. About: animated CSS shapes behind the content */
+#about.about { position: relative; }
+#about .container { position: relative; z-index: 1; }
+
+.about-shapes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.shape { position: absolute; display: block; opacity: 0.75; }
+
+/* circle - floats up and down */
+.shape-circle {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #166534, #22c55e);
+  top: 30px;
+  right: 6%;
+  animation: lw10Float 5s ease-in-out infinite;
+}
+/* triangle - rotates */
+.shape-triangle {
+  width: 0;
+  height: 0;
+  border-left: 38px solid transparent;
+  border-right: 38px solid transparent;
+  border-bottom: 66px solid #f59e0b;
+  bottom: 30px;
+  left: 5%;
+  animation: lw10Spin 9s linear infinite;
+}
+/* square - scales and rotates */
+.shape-square {
+  width: 56px;
+  height: 56px;
+  background: #166534;
+  border-radius: 8px;
+  top: 40px;
+  left: 8%;
+  animation: lw10Pulse 6s ease-in-out infinite;
+}
+
+@keyframes lw10Float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(24px); }
+}
+@keyframes lw10Spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes lw10Pulse {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50%      { transform: scale(1.4) rotate(90deg); }
+}
