@@ -1,0 +1,303 @@
+/* =========================================================
+   custom.css - LW9 (loaded after main.css)
+   ========================================================= */
+
+/* ---------- TASK 2: Typography ---------- */
+:root {
+  --default-font: "Lato", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --heading-font: "Montserrat", sans-serif;
+  --nav-font: "Montserrat", sans-serif;
+
+  --default-color: #1f2937;
+  --heading-color: #0f172a;
+  --accent-color: #166534;        /* dark green */
+  --link-hover-color: #b45309;    /* amber for hover */
+  --nav-color: #1f2937;
+  --nav-hover-color: #166534;
+}
+
+body {
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--heading-font);
+  letter-spacing: -0.3px;
+  line-height: 1.25;
+}
+h1 { font-size: 2.8rem; font-weight: 800; }
+h2 { font-size: 2.2rem; font-weight: 700; }
+h3 { font-size: 1.6rem; font-weight: 700; color: var(--accent-color); }
+h4 { font-size: 1.25rem; font-weight: 600; }
+h5 { font-size: 1.05rem; font-weight: 600; letter-spacing: 0.5px; }
+h6 { font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+/* template rules are more specific, so repeat them here */
+.section-title h2 { font-size: 2.2rem; font-weight: 800; letter-spacing: 1px; }
+.hero h2 { font-size: 4rem; font-weight: 800; }
+.resume .resume-title { font-size: 1.6rem; font-weight: 700; color: var(--accent-color); }
+.resume .resume-item h4 {
+  font-size: 1.1rem;
+  line-height: 1.4;
+  text-transform: none;
+  color: var(--heading-color);
+  letter-spacing: 0;
+}
+
+p {
+  line-height: 1.85;
+  letter-spacing: 0.2px;
+  margin-bottom: 1rem;
+}
+.about .content p.fst-italic {
+  border-left: 4px solid var(--accent-color);
+  padding-left: 16px;
+  font-size: 1.1rem;
+}
+
+/* ---------- TASK 3: Buttons (dark green) ---------- */
+.contact .php-email-form button[type="submit"],
+.btn {
+  background: #166534;
+  color: #ffffff;
+  border: 2px solid #166534;
+  border-radius: 8px;
+  padding: 12px 34px;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  box-shadow: 0 4px 0 #0f3d22;
+  transition: all 0.25s ease;
+}
+.contact .php-email-form button[type="submit"]:hover,
+.btn:hover {
+  background: #ffffff;
+  color: #166534;
+  transform: translateY(-2px);
+}
+.contact .php-email-form button[type="submit"]:active,
+.btn:active {
+  background: #0f3d22;
+  border-color: #0f3d22;
+  color: #ffffff;
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #0f3d22;
+}
+
+/* Portfolio filter "buttons" */
+.portfolio .portfolio-filters li {
+  border: 1px solid #cbd5e1;
+  margin: 0 6px 8px 6px;
+  padding: 10px 22px;
+}
+.portfolio .portfolio-filters li:hover,
+.portfolio .portfolio-filters li.filter-active {
+  background-color: #166534;
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(22, 101, 52, 0.4);
+}
+.portfolio .portfolio-filters li:active { transform: scale(0.95); }
+
+/* ---------- TASK 3: Links ---------- */
+a { color: var(--accent-color); font-weight: 700; }
+a:hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+a:active { color: #7c2d12; }
+/* keep icons and menus clean */
+.navmenu a:hover, .social-links a:hover, .portfolio-info a:hover,
+.scroll-top:hover, .stretched-link:hover { text-decoration: none; }
+.navmenu a { font-weight: 500; }
+
+/* ---------- TASK 4: Spacing, borders, shadows ---------- */
+/* Section spacing */
+#about.about, #resume.resume, #portfolio.portfolio { padding: 90px 0; }
+
+/* About */
+.about .content {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 30px 34px;
+  margin: 10px 0;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+.about .content ul li {
+  margin-bottom: 0;
+  padding: 12px 0;
+  border-bottom: 1px dashed #cbd5e1;
+}
+.about img.img-fluid {
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+/* Resume */
+.resume .resume-item {
+  background: #f8fafc;
+  padding: 20px 24px 20px 30px;
+  margin-bottom: 24px;
+  border-radius: 0 14px 14px 0;
+  border-left: 3px solid var(--accent-color);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+}
+.resume .resume-item:last-child,
+.resume .resume-item.pb-0 { padding-bottom: 20px !important; }
+.resume .resume-item::before { top: 22px; }
+.resume .resume-item h5 {
+  background: #dcfce7;
+  color: #14532d;
+  border-radius: 999px;
+  padding: 4px 16px;
+  font-size: 0.9rem;
+}
+
+/* Portfolio */
+.portfolio .portfolio-item { padding: 16px; }
+.portfolio .portfolio-item img {
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.15);
+}
+.portfolio .portfolio-item .portfolio-info {
+  left: 28px;
+  right: 28px;
+  border-radius: 10px;
+  padding: 16px;
+}
+.portfolio .portfolio-item:hover .portfolio-info { bottom: 28px; }
+
+/* ---------- TASK 5: Two components (appearance only) ---------- */
+/* Component 1: back-to-top button */
+.scroll-top {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #166534, #15803d);
+  border: 2px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(22, 101, 52, 0.45);
+}
+.scroll-top:hover {
+  background: linear-gradient(135deg, #b45309, #f59e0b);
+}
+
+/* Component 2: skills progress bars */
+.skills .progress-bar-wrap {
+  height: 14px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+.skills .progress-bar {
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #166534, #22c55e);
+}
+
+/* ---------- COMPLEMENTARY: Lists ---------- */
+/* Unordered list - custom check marks with ::before */
+.tools-list { list-style: none; padding-left: 0; }
+.tools-list li {
+  position: relative;
+  padding: 8px 0 8px 36px;
+}
+.tools-list li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--accent-color);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Ordered list - CSS counters */
+.stages-list { list-style: none; counter-reset: stage; padding-left: 0; }
+.stages-list > li {
+  counter-increment: stage;
+  position: relative;
+  background: #f1f5f9;
+  border-radius: 10px;
+  padding: 12px 16px 12px 58px;
+  margin-bottom: 10px;
+}
+.stages-list > li::before {
+  content: counter(stage);
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  border-radius: 8px;
+  background: var(--heading-color);
+  color: #ffffff;
+  font-weight: 700;
+  font-family: var(--heading-font);
+}
+
+/* Nested list - different look (arrows, smaller, dashed line) */
+.stages-list ul {
+  list-style: none;
+  margin: 8px 0 0 0;
+  padding: 0 0 0 14px;
+  border-left: 2px dashed var(--accent-color);
+}
+.stages-list ul li {
+  position: relative;
+  padding: 3px 0 3px 22px;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: #475569;
+}
+.stages-list ul li::before {
+  content: "\21B3";
+  position: absolute;
+  left: 0;
+  color: var(--accent-color);
+  font-style: normal;
+}
+
+/* ---------- COMPLEMENTARY: Table ---------- */
+.services-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+}
+.services-table th,
+.services-table td {
+  padding: 14px 16px;
+  text-align: center;
+  vertical-align: middle;
+  border: 1px solid #e2e8f0;
+}
+.services-table thead th {
+  background: linear-gradient(135deg, #166534, #14532d);
+  color: #ffffff;
+  font-family: var(--heading-font);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+  border-color: #14532d;
+}
+.services-table tbody tr:nth-child(even) { background: #f1f5f9; }
+.services-table tbody tr:nth-child(odd)  { background: #ffffff; }
+.services-table tbody tr { transition: background 0.2s; }
+.services-table tbody tr:hover { background: #dcfce7; }
