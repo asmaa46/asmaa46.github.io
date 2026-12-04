@@ -18,10 +18,10 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   /* ---------- Validation rules (COMPLEMENTARY 1) ---------- */
-  const lettersOnly = /^\p{L}+$/u;                    // letters only (also Lithuanian letters)
+  const lettersOnly = /^\p{L}+$/u;                  
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  const phonePattern = /^\+370 6\d{2} \d{5}$/;        // +370 6xx xxxxx
-  const ratingPattern = /^(10|[1-9])$/;               // whole number 1-10
+  const phonePattern = /^\+370 6\d{2} \d{5}$/;      
+  const ratingPattern = /^(10|[1-9])$/;              
 
   function getError(name) {
     const value = fields[name].value.trim();
@@ -83,15 +83,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ---------- Phone formatting (COMPLEMENTARY 2) ---------- */
   function formatPhone(raw) {
-    let digits = raw.replace(/\D/g, '');              // keep digits only
+    let digits = raw.replace(/\D/g, '');           
 
     if (digits.startsWith('370')) {
-      digits = digits.slice(3);                       // country code is added automatically
+      digits = digits.slice(3);                 
     } else if (digits.startsWith('8')) {
-      digits = digits.slice(1);                       // national prefix 8 6xx xxxxx
+      digits = digits.slice(1);                    
     }
 
-    digits = digits.slice(0, 8);                      // limit length: 8 digits after +370
+    digits = digits.slice(0, 8);                    
     if (digits.length === 0) return '';
 
     let result = '+370 ' + digits.slice(0, 3);
@@ -172,9 +172,9 @@ document.addEventListener('DOMContentLoaded', function () {
       rating3: Number(fields.rating3.value)
     };
 
-    console.log(formData);                            // 4c: console output
-    displayData(formData);                            // 4d: show on the page
-    displayAverage(formData);                         // 5: average rating
+    console.log(formData);                           
+    displayData(formData);                            
+    displayAverage(formData);                        
     resultBox.hidden = false;
   });
 
